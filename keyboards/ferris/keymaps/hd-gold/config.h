@@ -16,31 +16,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 #pragma once
-// Set the mouse settings to a comfortable speed/accuracy trade-off,
-// assuming a screen refresh rate of 60 Htz or higher
-// The default is 50. This makes the mouse ~3 times faster and more accurate
-// MOUSE SETTINGS
-#define MOUSEKEY_INERTIA
-
-#define MOUSEKEY_INTERVAL 12
-#define MOUSEKEY_MOVE_DELTA 10
-// The default is 20. Since we made the mouse about 3 times faster with the previous setting,
-// give it more time to accelerate to max speed to retain precise control over short distances.
-#define MOUSEKEY_TIME_TO_MAX 40
-// The default is 300. Let's try and make this as low as possible while keeping the cursor responsive
-#define MOUSEKEY_DELAY 100
-// It makes sense to use the same delay for the mouseweel
-#define MOUSEKEY_WHEEL_DELAY 100
-// The default is 100
-#define MOUSEKEY_WHEEL_INTERVAL 50
-// The default is 40
-#define MOUSEKEY_WHEEL_TIME_TO_MAX 100
 
 // Pick good defaults for enabling homerow modifiers
-#define TAPPING_TERM 165
+#define TAPPING_TERM 160
 #define PERMISSIVE_HOLD  // Triggers mod if you tap another key while holding.
+// #define HOLD_ON_OTHER_KEY_PRESS mutually exclusive with PERMISSIVE_HOLD
 #define CHORDAL_HOLD     // Constrains holds to opposite-hand combinations.
-#define FLOW_TAP_TERM 150 // Disables holds when typing quickly.
+#define FLOW_TAP_TERM 125 // Disables holds when typing quickly.
 #define COMBO_TERM 40
 // #define QUICK_TAP_TERM 0
 #define LINGER_TIME TAPPING_TERM * 1.1
