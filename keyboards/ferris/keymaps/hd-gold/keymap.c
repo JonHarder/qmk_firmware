@@ -343,8 +343,8 @@ struct adaptive_key adaptive_keys[] = {
     {KC_P,    KC_V,    KC_L, KC_V}, // PV -> LV
     {KC_B,    KC_D,    KC_L},       // BD -> BL
     {KC_D,    KC_B,    KC_L, KC_B}, // DB -> LB
-    {KC_A,    KC_MINS, KC_U},       // A, -> AU
-    {KC_E,    KC_H,    KC_O},       // EH -> EO
+    {HOME_A,  KC_MINS, KC_U},       // A, -> AU
+    {HOME_E,  KC_H,    KC_O},       // EH -> EO
     {KC_U,    KC_H,    KC_A},       // UH -> UA
     {KC_J,    KC_G,    KC_G, KC_S}, // JG -> GS
     {KC_O,    KC_H,    KC_E},       // OH -> OE
