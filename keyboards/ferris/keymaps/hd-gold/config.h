@@ -27,6 +27,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // #define QUICK_TAP_TERM 0
 #define LINGER_TIME TAPPING_TERM * 1.1
 
-#define ADAPTIVE_TERM 128
+#define ADAPTIVE_TERM 135
 
 #define EE_HANDS

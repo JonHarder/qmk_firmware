@@ -164,7 +164,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	
    [_NAV] = LAYOUT_split_3x5_2(/* Navigation */
        SW_WIN,    C(KC_SPC), KC_MPRV, KC_MNXT, KC_VOLU,   KC_NO,    KC_NO,   KC_NO,    KC_NO,   KC_NO, 
-       KC_LGUI,   KC_LALT,   KC_LCTL, KC_LSFT, KC_VOLD,   KC_LEFT,  KC_DOWN, KC_UP,    KC_RGHT, KC_BSPC,
+       KC_NO,     KC_LALT,   KC_LGUI, KC_LCTL, KC_VOLD,   KC_LEFT,  KC_DOWN, KC_UP,    KC_RGHT, KC_BSPC,
        OSL(_OSH), COPY,      PASTE,   C(KC_C), KC_MPLY,   KC_NO,    KC_NO,   KC_NO,    KC_NO,   BSWORD,
                                       _______, _______,   KC_TAB,   _______
    ), /*                              LA_NAV                                                          */
@@ -178,7 +178,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    
    [_NUM] = LAYOUT_split_3x5_2(/* numpad */
        KC_TRNS,   KC_PERC, KC_EQL,    KC_TRNS, KC_TRNS,   KC_TRNS,  KC_7,   KC_8,    KC_9,     KC_EQL,
-       KC_LCTL,   KC_LALT, KC_LGUI,   KC_LCTL, KC_TRNS,   KC_TRNS,  KC_4,   KC_5,    KC_6,     KC_BSPC,
+       KC_NO,     KC_LALT, KC_LGUI,   KC_LCTL, KC_TRNS,   KC_TRNS,  KC_4,   KC_5,    KC_6,     KC_BSPC,
        QK_BOOT,   KC_PDOT, KC_MINS,   KC_COLN, KC_TRNS,   KC_TRNS,  KC_1,   KC_2,    KC_3,     KC_0,
                                       _______, _______,   _______,  _______
    ), /*                              LA_NAV                        LA_SYM                            */
@@ -342,7 +342,7 @@ struct adaptive_key adaptive_keys[] = {
     {KC_P,    KC_M,    KC_L},       // PM -> PL
     {KC_P,    KC_V,    KC_L, KC_V}, // PV -> LV
     {KC_B,    KC_D,    KC_L},       // BD -> BL
-    {KC_D,    KC_B,    KC_L, KC_B}, // DB -> LB
+    {HOME_D,  KC_B,    KC_L, KC_B}, // DB -> LB
     {HOME_A,  KC_MINS, KC_U},       // A, -> AU
     {HOME_E,  KC_H,    KC_O},       // EH -> EO
     {KC_U,    KC_H,    KC_A},       // UH -> UA
