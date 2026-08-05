@@ -74,7 +74,6 @@ enum combo_events {
     COMBO_AMPR,
 	COMBO_SCLN,
 	COMBO_AT,
-
     // macros
     COMBO_CAPS_WORD,
     // no touchey
@@ -89,6 +88,10 @@ const uint16_t PROGMEM combo_q[]  = {KC_G, KC_M, COMBO_END};
 const uint16_t PROGMEM combo_qu[] = {KC_G, KC_P, COMBO_END};
 // const uint16_t PROGMEM combo_repeat[] = {KC_C, KC_S, COMBO_END};
 // Common H digraphs
+const uint16_t PROGMEM combo_th[] = {HOME_N, HOME_T, COMBO_END};
+const uint16_t PROGMEM combo_ch[] = {KC_C, HOME_S, COMBO_END};
+const uint16_t PROGMEM combo_sh[] = {HOME_S, HOME_N, COMBO_END};
+const uint16_t PROGMEM combo_ph[] = {KC_M, KC_P, COMBO_END};
 // word combos
 // quick access to symbols
 const uint16_t PROGMEM combo_quest[] = {KC_DOT, KC_DQUO,   COMBO_END};
@@ -109,6 +112,11 @@ combo_t key_combos[] = {
     [COMBO_QU]        = COMBO_ACTION(combo_qu),
     [COMBO_CAPS_WORD] = COMBO(combo_caps_word, CW_TOGG),
     [COMBO_ESC]       = COMBO(combo_esc, KC_ESC),
+	// bi-graph combos (th, ch, gh, etc)
+	[COMBO_TH]        = COMBO_ACTION(combo_th),
+	[COMBO_SH]        = COMBO_ACTION(combo_sh),
+	[COMBO_CH]        = COMBO_ACTION(combo_ch),
+	[COMBO_PH]        = COMBO_ACTION(combo_ph),
     // combo actions
 	[COMBO_EXLM]      = COMBO(combo_exlm, KC_EXLM),
 	[COMBO_QUEST]     = COMBO(combo_quest, KC_QUES),
