@@ -84,14 +84,16 @@ uint16_t COMBO_LEN = COMBO_LENGTH;
 
 // single letter outputs
 const uint16_t PROGMEM combo_z[]  = {KC_J, KC_G, COMBO_END};
-const uint16_t PROGMEM combo_q[]  = {KC_G, KC_M, COMBO_END};
+const uint16_t PROGMEM combo_q[]  = {KC_J, KC_P, COMBO_END};
 const uint16_t PROGMEM combo_qu[] = {KC_G, KC_P, COMBO_END};
 // const uint16_t PROGMEM combo_repeat[] = {KC_C, KC_S, COMBO_END};
 // Common H digraphs
 const uint16_t PROGMEM combo_th[] = {HOME_N, HOME_T, COMBO_END};
-const uint16_t PROGMEM combo_ch[] = {KC_C, HOME_S, COMBO_END};
+const uint16_t PROGMEM combo_ch[] = {KC_C, HOME_T, COMBO_END};
 const uint16_t PROGMEM combo_sh[] = {HOME_S, HOME_N, COMBO_END};
 const uint16_t PROGMEM combo_ph[] = {KC_M, KC_P, COMBO_END};
+const uint16_t PROGMEM combo_wh[] = {KC_L, KC_D, COMBO_END};
+const uint16_t PROGMEM combo_gh[] = {KC_G, KC_M, COMBO_END};
 // word combos
 // quick access to symbols
 const uint16_t PROGMEM combo_quest[] = {KC_DOT, KC_DQUO,   COMBO_END};
@@ -104,7 +106,7 @@ const uint16_t PROGMEM combo_at[] =    {KC_HASH, KC_DOT, COMBO_END};
 
 // macros
 const uint16_t PROGMEM combo_caps_word[] = {HOME_T, HOME_A, COMBO_END};
-const uint16_t PROGMEM combo_esc[]       = {KC_X, KC_F, COMBO_END};
+const uint16_t PROGMEM combo_esc[]       = {KC_C, HOME_S, COMBO_END};
 
 combo_t key_combos[] = {
     [COMBO_Z]         = COMBO(combo_z, KC_Z),
@@ -117,6 +119,8 @@ combo_t key_combos[] = {
 	[COMBO_SH]        = COMBO_ACTION(combo_sh),
 	[COMBO_CH]        = COMBO_ACTION(combo_ch),
 	[COMBO_PH]        = COMBO_ACTION(combo_ph),
+	[COMBO_WH]        = COMBO_ACTION(combo_wh),
+	[COMBO_GH]        = COMBO_ACTION(combo_gh),
     // combo actions
 	[COMBO_EXLM]      = COMBO(combo_exlm, KC_EXLM),
 	[COMBO_QUEST]     = COMBO(combo_quest, KC_QUES),
@@ -327,7 +331,7 @@ struct adaptive_key adaptive_keys[] = {
     {KC_P,    KC_M,    KC_L},       // PM -> PL
     {KC_P,    KC_V,    KC_L, KC_V}, // PV -> LV
     {KC_B,    KC_D,    KC_L},       // BD -> BL
-	//    {HOME_A,  KC_COMM, KC_U},       // A, -> AU
+	{HOME_A,  KC_H,    KC_U},       // AH -> AU
     {HOME_E,  KC_H,    KC_O},       // EH -> EO
     {KC_U,    KC_H,    KC_A},       // UH -> UA
     {KC_J,    KC_G,    KC_G, KC_S}, // JG -> GS
