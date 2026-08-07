@@ -339,6 +339,7 @@ struct adaptive_key adaptive_keys[] = {
     {KC_W,    KC_C,    KC_N},       // WC -> WN
     {KC_G,    KC_J,    KC_S},       // GJ -> GS. Saves same finger jump for words like things. Note that 'g' and 's' both use the left ring finger
 	{KC_J,    KC_M,    KC_L, KC_M}, // JM -> LM. Saves a scisors for typing 'psalm'. I type it enough to warrant a dedicated adaptive seq.
+	{KC_K,    KC_T,    KC_P, KC_T}, // KT -> PT. Avoid same finger bigram for fairly common 'pt'.
 };
 
 // Runs constantly in the background, in a loop
