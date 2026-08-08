@@ -148,7 +148,7 @@ enum ferris_layers { _BSE, _NAV, _SYM, _NUM, _OSH };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BSE] = LAYOUT_split_3x5_2(/* Base layer */
-        KC_J,     KC_G,      KC_M,    KC_P,    KC_V,      KC_HASH,  KC_DOT,  KC_SLSH,  KC_DQUO,   KC_QUOT,
+        KC_J,     KC_G,      KC_M,    KC_P,    KC_V,      KC_EQL,   KC_DOT,  KC_SLSH,  KC_DQUO,   KC_QUOT,
         KC_C,     HOME_S,    HOME_N,  HOME_T,  KC_K,      KC_COMM,  HOME_A,  HOME_E,   HOME_I,    KC_H, 
         KC_X,     KC_F,      KC_L,    KC_D,    KC_W,      KC_MINS,  KC_U,    KC_O,     KC_Y,      KC_B,
 		                              LA_NAV,  SHFT_R,    SHFT_SPC, LA_SYM
@@ -164,7 +164,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    [_SYM] = LAYOUT_split_3x5_2(/* Symbols */
        KC_CIRC,   KC_PERC,  KC_LCBR,  KC_RCBR,  KC_TILD,   KC_NO,    LCMD(KC_MINS), LCMD(KC_EQL),  KC_PLUS,   KC_NO,
        KC_LT,     KC_GT,    KC_LPRN,  KC_RPRN,  KC_DLR,    KC_NO,    KC_RCTL,       KC_RGUI,       KC_RALT,   KC_NO,
-       KC_EQL,    KC_PIPE,  KC_LBRC,  KC_RBRC,  KC_GRV,    KC_NO,    KC_HOME,       KC_END,        KC_CAPP,   KC_ENTER,
+       KC_HASH,   KC_PIPE,  KC_LBRC,  KC_RBRC,  KC_GRV,    KC_NO,    KC_HOME,       KC_END,        KC_CAPP,   KC_ENTER,
                                       _______,  _______,   _______,  _______
    ), /*                                                             LA_SYM                            */
    
