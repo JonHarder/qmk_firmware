@@ -74,6 +74,7 @@ enum combo_events {
     COMBO_AMPR,
 	COMBO_SCLN,
 	COMBO_AT,
+	COMBO_UNDS,
     // macros
     COMBO_CAPS_WORD,
     // no touchey
@@ -103,6 +104,7 @@ const uint16_t PROGMEM combo_colon[] = {KC_DOT,  KC_SLASH, COMBO_END};
 const uint16_t PROGMEM combo_astr[] =  {KC_SLASH, KC_DQUO, COMBO_END};
 const uint16_t PROGMEM combo_ampr[] =  {KC_DOT, KC_QUOT, COMBO_END};
 const uint16_t PROGMEM combo_at[] =    {KC_HASH, KC_DOT, COMBO_END};
+const uint16_t PROGMEM combo_unds[] =  {KC_MINUS, KC_U, COMBO_END};
 
 // macros
 const uint16_t PROGMEM combo_caps_word[] = {HOME_T, HOME_A, COMBO_END};
@@ -129,6 +131,7 @@ combo_t key_combos[] = {
 	[COMBO_ASTR]      = COMBO(combo_astr, KC_ASTR),
 	[COMBO_AMPR]      = COMBO(combo_ampr, KC_AMPR),
 	[COMBO_AT]        = COMBO(combo_at,   KC_AT),
+	[COMBO_UNDS]      = COMBO(combo_unds, KC_UNDS),
 };
 
 
@@ -159,7 +162,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    ), /*                              LA_NAV                                                          */
    
    [_SYM] = LAYOUT_split_3x5_2(/* Symbols */
-       KC_CIRC,   KC_PERC,  KC_LCBR,  KC_RCBR,  KC_TILD,   KC_NO,    LCMD(KC_MINS), LCMD(KC_EQL),  KC_PLUS,   KC_DQUO,
+       KC_CIRC,   KC_PERC,  KC_LCBR,  KC_RCBR,  KC_TILD,   KC_NO,    LCMD(KC_MINS), LCMD(KC_EQL),  KC_PLUS,   KC_NO,
        KC_LT,     KC_GT,    KC_LPRN,  KC_RPRN,  KC_DLR,    KC_NO,    KC_RCTL,       KC_RGUI,       KC_RALT,   KC_NO,
        KC_EQL,    KC_PIPE,  KC_LBRC,  KC_RBRC,  KC_GRV,    KC_NO,    KC_HOME,       KC_END,        KC_CAPP,   KC_ENTER,
                                       _______,  _______,   _______,  _______
