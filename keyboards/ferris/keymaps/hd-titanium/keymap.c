@@ -104,7 +104,7 @@ const uint16_t PROGMEM combo_colon[] = {KC_DOT,  KC_SLASH, COMBO_END};
 const uint16_t PROGMEM combo_astr[] =  {KC_SLASH, KC_DQUO, COMBO_END};
 const uint16_t PROGMEM combo_ampr[] =  {KC_DOT, KC_QUOT, COMBO_END};
 const uint16_t PROGMEM combo_at[] =    {KC_EQL, KC_DOT, COMBO_END};
-const uint16_t PROGMEM combo_unds[] =  {KC_MINUS, KC_U, COMBO_END};
+// const uint16_t PROGMEM combo_unds[] =  {KC_MINUS, KC_U, COMBO_END};
 
 // macros
 const uint16_t PROGMEM combo_caps_word[] = {HOME_T, HOME_A, COMBO_END};
@@ -131,7 +131,7 @@ combo_t key_combos[] = {
 	[COMBO_ASTR]      = COMBO(combo_astr,  KC_ASTR),
 	[COMBO_AMPR]      = COMBO(combo_ampr,  KC_AMPR),
 	[COMBO_AT]        = COMBO(combo_at,    KC_AT),
-	[COMBO_UNDS]      = COMBO(combo_unds,  KC_UNDS),
+	/* [COMBO_UNDS]      = COMBO(combo_unds,  KC_UNDS), */
 };
 
 
