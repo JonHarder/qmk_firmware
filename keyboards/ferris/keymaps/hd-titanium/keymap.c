@@ -103,7 +103,7 @@ const uint16_t PROGMEM combo_exlm[] =  {KC_QUOT, KC_DQUO, COMBO_END};
 const uint16_t PROGMEM combo_colon[] = {KC_DOT,  KC_SLASH, COMBO_END};
 const uint16_t PROGMEM combo_astr[] =  {KC_SLASH, KC_DQUO, COMBO_END};
 const uint16_t PROGMEM combo_ampr[] =  {KC_DOT, KC_QUOT, COMBO_END};
-const uint16_t PROGMEM combo_at[] =    {KC_HASH, KC_DOT, COMBO_END};
+const uint16_t PROGMEM combo_at[] =    {KC_EQL, KC_DOT, COMBO_END};
 const uint16_t PROGMEM combo_unds[] =  {KC_MINUS, KC_U, COMBO_END};
 
 // macros
@@ -124,14 +124,14 @@ combo_t key_combos[] = {
 	[COMBO_WH]        = COMBO_ACTION(combo_wh),
 	[COMBO_GH]        = COMBO_ACTION(combo_gh),
     // combo actions
-	[COMBO_EXLM]      = COMBO(combo_exlm, KC_EXLM),
+	[COMBO_EXLM]      = COMBO(combo_exlm,  KC_EXLM),
 	[COMBO_QUEST]     = COMBO(combo_quest, KC_QUES),
-	[COMBO_SCLN]      = COMBO(combo_scln, KC_SCLN),
+	[COMBO_SCLN]      = COMBO(combo_scln,  KC_SCLN),
 	[COMBO_COLON]     = COMBO(combo_colon, KC_COLON),
-	[COMBO_ASTR]      = COMBO(combo_astr, KC_ASTR),
-	[COMBO_AMPR]      = COMBO(combo_ampr, KC_AMPR),
-	[COMBO_AT]        = COMBO(combo_at,   KC_AT),
-	[COMBO_UNDS]      = COMBO(combo_unds, KC_UNDS),
+	[COMBO_ASTR]      = COMBO(combo_astr,  KC_ASTR),
+	[COMBO_AMPR]      = COMBO(combo_ampr,  KC_AMPR),
+	[COMBO_AT]        = COMBO(combo_at,    KC_AT),
+	[COMBO_UNDS]      = COMBO(combo_unds,  KC_UNDS),
 };
 
 
@@ -329,6 +329,12 @@ void process_combo_event(uint16_t combo_index, bool pressed) {
     }
 }
 
+// NOTE: the first key (and only the first key) of the adaptive key sequence
+// needs to be aware of any modifiers attached to it.  For example, on my home row
+// S, N, T,   A, E, I
+// are all mod tap key.  I have them aliased to HOME_S, HOME_N, etc.
+// so in this array, the first key of the sequence, if it starts with T, must instead be:
+// HOME_T.
 struct adaptive_key adaptive_keys[] = {
     {KC_G,    KC_M,    KC_L},       // GM -> GL
     {KC_P,    KC_M,    KC_L},       // PM -> PL
@@ -343,6 +349,7 @@ struct adaptive_key adaptive_keys[] = {
     {KC_G,    KC_J,    KC_S},       // GJ -> GS. Saves same finger jump for words like things. Note that 'g' and 's' both use the left ring finger
 	{KC_J,    KC_M,    KC_L, KC_M}, // JM -> LM. Saves a scisors for typing 'psalm'. I type it enough to warrant a dedicated adaptive seq.
 	{KC_K,    KC_T,    KC_P, KC_T}, // KT -> PT. Avoid same finger bigram for fairly common 'pt'.
+	{HOME_T,  KC_K,    KC_W},
 };
 
 // Runs constantly in the background, in a loop
