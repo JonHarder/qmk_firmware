@@ -201,14 +201,23 @@ uint32_t linger_timer = 0;
         unregister_code16(linger_key); \
         linger_key = 0;                \
     }
-
 /* END MOD STATE TRACKING */
 
 bool sw_win_active  = false;
 bool sw_lang_active = false;
 
+// set the tapping term for mod taps per key code.
+uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+    case SHFT_SPC:
+	    return TAPPING_TERM_THUMB;
+    case SHFT_R:
+	    return TAPPING_TERM_THUMB;
+    default:
+	    return TAPPING_TERM;
+    }
+}
 
-/* END ONSHOT SETUP */
 bool semantic_shift = false;
 void sentence_case_primed(bool primed) {
     semantic_shift = primed;
