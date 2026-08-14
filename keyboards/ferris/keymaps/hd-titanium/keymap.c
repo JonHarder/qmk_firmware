@@ -140,7 +140,21 @@ combo_t key_combos[] = {
 /* ======== Custom keycodes =================== */
 // TODO: refactor uses of COMBO_ACTION to just use custom
 // keycodes instead and process in `process_record_user`
-enum custom_keycodes { VRSN = SAFE_RANGE, M_THIS, REPEAT, ILL, IVE, SW_WIN, SW_LANG };
+enum custom_keycodes {
+  VRSN = SAFE_RANGE,
+  M_THIS,
+  REPEAT,
+  ILL,
+  IVE,
+  SW_WIN,
+  SW_LANG,
+  // emacs command bound to custom keys
+  EM_VSPL, // vertical split
+  EM_HSPL, // horizontal split
+  EM_CL_O, // close [o]ther windows
+  EM_CL_T, // close [t]his window
+  EM_OTHW,
+};
 /* ============================================ */
 
 /* ====== LAYERS ============================*/
@@ -157,13 +171,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    [_NAV] = LAYOUT_split_3x5_2(/* Navigation */
        SW_WIN,    C(KC_SPC), KC_MPRV, KC_MNXT, KC_VOLU,   KC_NO,    KC_NO,   KC_NO,    KC_NO,   KC_NO, 
        KC_NO,     KC_LALT,   KC_LGUI, KC_LCTL, KC_VOLD,   KC_LEFT,  KC_DOWN, KC_UP,    KC_RGHT, KC_BSPC,
-       OSL(_OSH), COPY,      PASTE,   C(KC_C), KC_MPLY,   KC_NO,    KC_NO,   KC_NO,    KC_NO,   BSWORD,
-                                      _______, _______,   KC_TAB,   _______
+       OSL(_OSH), COPY,      PASTE,   C(KC_C), KC_MPLY,   EM_CL_O,  EM_CL_T, EM_HSPL,  EM_VSPL, BSWORD,
+                                      _______, _______,   EM_OTHW,  _______
    ), /*                              LA_NAV                                                          */
    
    [_SYM] = LAYOUT_split_3x5_2(/* Symbols */
        KC_CIRC,   KC_PERC,  KC_LCBR,  KC_RCBR,  KC_TILD,   KC_NO,    LCMD(KC_MINS), LCMD(KC_EQL),  KC_PLUS,   KC_NO,
-       KC_LT,     KC_GT,    KC_LPRN,  KC_RPRN,  KC_DLR,    KC_NO,    KC_RCTL,       KC_RGUI,       KC_RALT,   KC_NO,
+       KC_LT,     KC_GT,    KC_LPRN,  KC_RPRN,  KC_DLR,    KC_NO,    KC_RCTL,       KC_RGUI,       KC_RALT,   KC_TAB,
        KC_HASH,   KC_PIPE,  KC_LBRC,  KC_RBRC,  KC_GRV,    KC_NO,    KC_HOME,       KC_END,        KC_CAPP,   KC_ENTER,
                                       _______,  _______,   _______,  _______
    ), /*                                                             LA_SYM                            */
@@ -454,6 +468,31 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 		  set_mods(saved_mods);
 		  return_state = false;
 		}
+		break;
+	  case EM_VSPL:
+		tap_code16(LCTL(KC_X));
+		tap_code(KC_3);
+		return_state = false;
+		break;
+	  case EM_HSPL:
+		tap_code16(LCTL(KC_X));
+		tap_code(KC_2);
+		return_state = false;
+		break;
+	  case EM_CL_T:
+		tap_code16(LCTL(KC_X));
+		tap_code(KC_0);
+		return_state = false;
+		break;
+	  case EM_CL_O:
+		tap_code16(LCTL(KC_X));
+		tap_code(KC_1);
+		return_state = false;
+		break;
+	  case EM_OTHW:
+		tap_code16(LCTL(KC_X));
+		tap_code(KC_O);
+		return_state = false;
 		break;
 	  } // end switch (keycode)
 	  prior_keycode = keycode;
