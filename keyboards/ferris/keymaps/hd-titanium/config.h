@@ -19,7 +19,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 // Pick good defaults for enabling homerow modifiers
 #define TAPPING_TERM 155
-#define TAPPING_TERM_THUMB 125
+#define TAPPING_TERM_THUMB 130
 // set tapping term per key via `get_tapping_term`
 #define TAPPING_TERM_PER_KEY
 
