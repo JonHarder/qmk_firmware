@@ -18,8 +18,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #pragma once
 
 // Pick good defaults for enabling homerow modifiers
-#define TAPPING_TERM 155
-#define TAPPING_TERM_THUMB 130
+#define TAPPING_TERM 150
+#define TAPPING_TERM_THUMB 132
 // set tapping term per key via `get_tapping_term`
 #define TAPPING_TERM_PER_KEY
 
@@ -31,6 +31,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define QUICK_TAP_TERM 0
 #define LINGER_TIME TAPPING_TERM * 1.1
 
-#define ADAPTIVE_TERM 135
+#define ADAPTIVE_TERM 120
 
 #define EE_HANDS
