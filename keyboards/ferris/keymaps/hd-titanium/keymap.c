@@ -155,6 +155,8 @@ enum custom_keycodes {
   EM_CL_T, // close [t]his window
   EM_OTHW, // binding for 'other-window' in emacs
   EM_BUF,  // binding for switch-to-buffer
+  EM_T_NX, // binding for focusing the next tab
+  EM_T_PR, // binding for focusing the previous tab
 };
 /* ============================================ */
 
@@ -170,7 +172,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    ),
 	
    [_NAV] = LAYOUT_split_3x5_2(/* Navigation */
-       SW_WIN,    C(KC_SPC), KC_MPRV, KC_MNXT, KC_VOLU,   KC_NO,    KC_NO,   KC_NO,    KC_NO,   KC_NO, 
+	   SW_WIN,    C(KC_SPC), KC_MPRV, KC_MNXT, KC_VOLU,   KC_NO,    EM_T_PR, EM_T_NX,  KC_NO,   KC_NO, 
        EM_BUF,    KC_LALT,   KC_LGUI, KC_LCTL, KC_VOLD,   KC_LEFT,  KC_DOWN, KC_UP,    KC_RGHT, KC_BSPC,
        OSL(_OSH), COPY,      PASTE,   C(KC_C), KC_MPLY,   EM_CL_O,  EM_CL_T, EM_HSPL,  EM_VSPL, BSWORD,
                                       _______, _______,   EM_OTHW,  _______
@@ -199,8 +201,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 /* MOD STATE TRACKING */
 uint16_t saved_mods;
-uint16_t prior_keycode = KC_NO; // for process_adaptive_key and process_caps_word
-uint16_t prior_keydown = 0;     // time since finished processing prior_keycode
 
 uint16_t linger_key   = 0;
 uint32_t linger_timer = 0;
@@ -500,9 +500,17 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 		tap_code(KC_B);
 		return_state = false;
 		break;
+	  case EM_T_NX:
+		tap_code16(LCTL(KC_X));
+		tap_code(KC_T);
+		tap_code(KC_O);
+		break;
+	  case EM_T_PR:
+		tap_code16(LCTL(KC_X));
+		tap_code(KC_T);
+		tap_code16(LSFT(KC_O));
+		break;
 	  } // end switch (keycode)
-	  prior_keycode = keycode;
-	  prior_keydown = timer_read();
     } else { // else branch of if (record->event.pressed)
 	  switch (keycode) {
 	  case KC_GT:
