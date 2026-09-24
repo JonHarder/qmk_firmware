@@ -72,7 +72,7 @@ enum combo_events {
     COMBO_ASTR,
     COMBO_EXLM,
     COMBO_AMPR,
-	COMBO_SCLN,
+	// COMBO_SCLN,
 	COMBO_AT,
 	COMBO_UNDS,
     // macros
@@ -98,13 +98,13 @@ const uint16_t PROGMEM combo_gh[] = {KC_G, KC_M, COMBO_END};
 // word combos
 // quick access to symbols
 const uint16_t PROGMEM combo_quest[] = {KC_DOT, KC_DQUO,   COMBO_END};
-const uint16_t PROGMEM combo_scln[] =  {KC_COMM, HOME_A,   COMBO_END};
+// const uint16_t PROGMEM combo_scln[] =  {KC_COMM, HOME_A,   COMBO_END};
 const uint16_t PROGMEM combo_exlm[] =  {KC_QUOT, KC_DQUO, COMBO_END};
 const uint16_t PROGMEM combo_colon[] = {KC_DOT,  KC_SLASH, COMBO_END};
 const uint16_t PROGMEM combo_astr[] =  {KC_SLASH, KC_DQUO, COMBO_END};
 const uint16_t PROGMEM combo_ampr[] =  {KC_DOT, KC_QUOT, COMBO_END};
-const uint16_t PROGMEM combo_at[] =    {KC_EQL, KC_DOT, COMBO_END};
-const uint16_t PROGMEM combo_unds[] =  {KC_U, KC_O, COMBO_END};
+const uint16_t PROGMEM combo_at[] =    {KC_SCLN, KC_DOT, COMBO_END};
+const uint16_t PROGMEM combo_unds[] =  {KC_U, KC_Y, COMBO_END};
 
 // macros
 const uint16_t PROGMEM combo_caps_word[] = {HOME_T, HOME_A, COMBO_END};
@@ -126,7 +126,7 @@ combo_t key_combos[] = {
     // combo actions
 	[COMBO_EXLM]      = COMBO(combo_exlm,  KC_EXLM),
 	[COMBO_QUEST]     = COMBO(combo_quest, KC_QUES),
-	[COMBO_SCLN]      = COMBO(combo_scln,  KC_SCLN),
+	// [COMBO_SCLN]      = COMBO(combo_scln,  KC_SCLN),
 	[COMBO_COLON]     = COMBO(combo_colon, KC_COLON),
 	[COMBO_ASTR]      = COMBO(combo_astr,  KC_ASTR),
 	[COMBO_AMPR]      = COMBO(combo_ampr,  KC_AMPR),
@@ -165,9 +165,9 @@ enum ferris_layers { _BSE, _NAV, _SYM, _NUM, _OSH };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BSE] = LAYOUT_split_3x5_2(/* Base layer */
-        KC_J,     KC_G,      KC_M,    KC_P,    KC_V,      KC_EQL,   KC_DOT,  KC_SLSH,  KC_DQUO,   KC_QUOT,
-        KC_C,     HOME_S,    HOME_N,  HOME_T,  KC_K,      KC_COMM,  HOME_A,  HOME_E,   HOME_I,    KC_H, 
-        KC_X,     KC_F,      KC_L,    KC_D,    KC_W,      KC_MINS,  KC_U,    KC_O,     KC_Y,      KC_B,
+        KC_J,     KC_G,      KC_M,    KC_P,    KC_V,      KC_SCLN,   KC_DOT,  KC_SLSH,  KC_EQL,  KC_QUOT,
+        KC_C,     HOME_S,    HOME_N,  HOME_T,  KC_K,      KC_COMM,  HOME_A,  HOME_E,   HOME_I,  KC_H, 
+        KC_X,     KC_F,      KC_L,    KC_D,    KC_W,      KC_MINS,  KC_U,    KC_O,     KC_Y,    KC_B,
 		                              LA_NAV,  SHFT_R,    SHFT_SPC, LA_SYM
    ),
 	
