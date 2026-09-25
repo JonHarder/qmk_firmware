@@ -97,11 +97,11 @@ const uint16_t PROGMEM combo_wh[] = {KC_L, KC_D, COMBO_END};
 const uint16_t PROGMEM combo_gh[] = {KC_G, KC_M, COMBO_END};
 // word combos
 // quick access to symbols
-const uint16_t PROGMEM combo_quest[] = {KC_DOT, KC_DQUO,   COMBO_END};
+const uint16_t PROGMEM combo_quest[] = {KC_DOT, KC_EQL,   COMBO_END};
 // const uint16_t PROGMEM combo_scln[] =  {KC_COMM, HOME_A,   COMBO_END};
-const uint16_t PROGMEM combo_exlm[] =  {KC_QUOT, KC_DQUO, COMBO_END};
+const uint16_t PROGMEM combo_exlm[] =  {KC_EQL, KC_QUOT, COMBO_END};
 const uint16_t PROGMEM combo_colon[] = {KC_DOT,  KC_SLASH, COMBO_END};
-const uint16_t PROGMEM combo_astr[] =  {KC_SLASH, KC_DQUO, COMBO_END};
+const uint16_t PROGMEM combo_astr[] =  {KC_SLASH, KC_EQL, COMBO_END};
 const uint16_t PROGMEM combo_ampr[] =  {KC_DOT, KC_QUOT, COMBO_END};
 const uint16_t PROGMEM combo_at[] =    {KC_SCLN, KC_DOT, COMBO_END};
 const uint16_t PROGMEM combo_unds[] =  {KC_U, KC_Y, COMBO_END};
