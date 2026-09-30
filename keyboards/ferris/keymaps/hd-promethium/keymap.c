@@ -164,9 +164,9 @@ enum ferris_layers { _BSE, _NAV, _SYM, _NUM, _OSH };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BSE] = LAYOUT_split_3x5_2(/* Base layer */
-        KC_V,     KC_W,      KC_G,    KC_M,    KC_J,      KC_MINS,  KC_DOT,  KC_QUOT,  KC_EQL,  KC_SLSH,
+        KC_V,     KC_W,      KC_G,    KC_M,    KC_J,      KC_SCLN,  KC_DOT,  KC_QUOT,  KC_EQL,  KC_SLSH,
         KC_S,     HOME_N,    HOME_T,  HOME_H,  KC_K,      KC_COMM,  HOME_A,  HOME_E,   HOME_I,  KC_C, 
-        KC_F,     KC_P,      KC_D,    KC_L,    KC_X,      KC_SCLN,  KC_U,    KC_O,     KC_Y,    KC_B,
+        KC_F,     KC_P,      KC_D,    KC_L,    KC_X,      KC_MINS,  KC_U,    KC_O,     KC_Y,    KC_B,
 		                              LA_NAV,  SHFT_R,    SHFT_SPC, LA_SYM
    ),
 	
@@ -360,13 +360,12 @@ void process_combo_event(uint16_t combo_index, bool pressed) {
 // so in this array, the first key of the sequence, if it starts with T, must instead be:
 // HOME_T.
 struct adaptive_key adaptive_keys[] = {
-    {KC_A,    KC_C,    KC_U}, // AC -> AU
+    {KC_A,    KC_COMM, KC_U},       // A' -> AU
     {KC_G,    KC_M,    KC_L},       // GM -> GL
 	{KC_M,    KC_G,    KC_L, KC_G}, // MG -> LG
-    {KC_P,    KC_M,    KC_L},       // PM -> PL
-    {KC_P,    KC_V,    KC_L, KC_V}, // PV -> LV
-    {KC_B,    KC_D,    KC_L},       // BD -> BL
-	{KC_M,    KC_W,    KC_M, KC_P}, // MW -> MP
+    {KC_P,    KC_D,    KC_L},       // PM -> PL
+    {KC_W,    KC_V,    KC_L, KC_V}, // PV -> LV
+ 	{KC_M,    KC_W,    KC_M, KC_P}, // MW -> MP
 };
 
 // Runs constantly in the background, in a loop
