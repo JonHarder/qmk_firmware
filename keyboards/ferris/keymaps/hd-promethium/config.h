@@ -18,15 +18,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #pragma once
 
 // Pick good defaults for enabling homerow modifiers
-#define TAPPING_TERM 155
-#define TAPPING_TERM_THUMB 135
+#define TAPPING_TERM 250
+#define TAPPING_TERM_THUMB 150
 // set tapping term per key via `get_tapping_term`
 #define TAPPING_TERM_PER_KEY
+#define PERMISSIVE_HOLD
+#define FLOW_TAP_TERM 150 // Disables holds when typing quickly.
+#define CHORDAL_HOLD
+#define SPECULATIVE_HOLD
 
-// #define PERMISSIVE_HOLD  // Triggers mod if you tap another key while holding.
-// #define HOLD_ON_OTHER_KEY_PRESS mutually exclusive with PERMISSIVE_HOLD
-#define CHORDAL_HOLD     // Constrains holds to opposite-hand combinations.
-#define FLOW_TAP_TERM 75 // Disables holds when typing quickly.
 #define COMBO_TERM 40
 #define QUICK_TAP_TERM 0
 #define LINGER_TIME TAPPING_TERM * 1.1
