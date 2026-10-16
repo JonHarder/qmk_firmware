@@ -19,11 +19,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 // Pick good defaults for enabling homerow modifiers
 #define TAPPING_TERM 250
-#define TAPPING_TERM_THUMB 150
+#define TAPPING_TERM_THUMB 120
 // set tapping term per key via `get_tapping_term`
 #define TAPPING_TERM_PER_KEY
 #define PERMISSIVE_HOLD
-#define FLOW_TAP_TERM 150 // Disables holds when typing quickly.
+#define FLOW_TAP_TERM 85 // Disables holds when typing quickly.
 #define CHORDAL_HOLD
 #define SPECULATIVE_HOLD
 
@@ -31,6 +31,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define QUICK_TAP_TERM 0
 #define LINGER_TIME TAPPING_TERM * 1.1
 
-#define ADAPTIVE_TERM 95
+#define ADAPTIVE_TERM 125
 
 #define EE_HANDS
