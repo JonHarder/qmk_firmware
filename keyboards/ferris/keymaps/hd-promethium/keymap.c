@@ -366,6 +366,8 @@ struct adaptive_key adaptive_keys[] = {
     {KC_P,    KC_D,    KC_L},       // PM -> PL
     {KC_W,    KC_V,    KC_L, KC_V}, // PV -> LV
  	{KC_M,    KC_W,    KC_M, KC_P}, // MW -> MP
+	{KC_U,    KC_C,    KC_A},       // UC -> UA
+	{KC_W,    KC_G,    KC_N},       // WG -> WN
 };
 
 // Runs constantly in the background, in a loop
