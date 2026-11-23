@@ -370,6 +370,16 @@ struct adaptive_key adaptive_keys[] = {
 	{KC_W,    KC_G,    KC_N},       // WG -> WN
 };
 
+bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+	  //       case SHFT_R:
+        case SHFT_SPC:
+            return true;
+        default:
+            return false;   // home row mods keep Permissive Hold
+    }
+}
+
 // Runs constantly in the background, in a loop
 // primarily used to handle linger keys.
 void matrix_scan_user(void) {
