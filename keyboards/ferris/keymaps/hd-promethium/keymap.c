@@ -152,7 +152,7 @@ enum custom_keycodes {
   EM_HSPL, // horizontal split
   EM_CL_O, // close [o]ther windows
   EM_CL_T, // close [t]his window
-  EM_OTHW, // binding for 'other-window' in emacs
+  EM_SW_W, // switch to other window
   EM_BUF,  // binding for switch-to-buffer
   EM_T_NX, // binding for focusing the next tab
   EM_T_PR, // binding for focusing the previous tab
@@ -174,7 +174,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	   SW_WIN,    C(KC_SPC), KC_MPRV, KC_MNXT, KC_VOLU,   KC_NO,    EM_T_PR, EM_T_NX,  KC_NO,   KC_NO, 
        EM_BUF,    KC_LALT,   KC_LGUI, KC_LCTL, KC_VOLD,   KC_LEFT,  KC_DOWN, KC_UP,    KC_RGHT, KC_BSPC,
        OSL(_OSH), COPY,      PASTE,   C(KC_C), KC_MPLY,   EM_CL_O,  EM_CL_T, EM_HSPL,  EM_VSPL, BSWORD,
-                                      _______, _______,   EM_OTHW,  _______
+                                      _______, _______,   EM_SW_W,  _______
    ), /*                              LA_NAV                                                          */
    
    [_SYM] = LAYOUT_split_3x5_2(/* Symbols */
@@ -495,7 +495,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 		tap_code(KC_1);
 		return_state = false;
 		break;
-	  case EM_OTHW:
+	  case EM_SW_W:
 		tap_code16(LCTL(KC_X));
 		tap_code(KC_O);
 		return_state = false;
