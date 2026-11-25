@@ -4,13 +4,13 @@
 #include "features/sentence_case.h"
 #include "features/adaptive_keys.h"
 
-/* ====== Keybinding macros ===================*/
-// Layer shifts
-#define LA_SYM MO(_SYM)
-#define LA_NAV MO(_NAV)
-
 // delete a word (for applications that support this keybinding)
 #define BSWORD A(KC_BSPC)
+
+/* ====== Keybinding macros ===================*/
+// Layer shifts
+#define LA_SYM LT(_SYM, KC_ENTER)
+#define LA_NAV LT(_NAV, BSWORD)
 
 /* Copy, paste */
 #define COPY G(KC_C)
@@ -173,14 +173,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    [_NAV] = LAYOUT_split_3x5_2(/* Navigation */
 	   SW_WIN,    C(KC_SPC), KC_MPRV, KC_MNXT, KC_VOLU,   KC_NO,    EM_T_PR, EM_T_NX,  KC_NO,   KC_NO, 
        EM_BUF,    KC_LALT,   KC_LGUI, KC_LCTL, KC_VOLD,   KC_LEFT,  KC_DOWN, KC_UP,    KC_RGHT, KC_BSPC,
-       OSL(_OSH), COPY,      PASTE,   C(KC_C), KC_MPLY,   EM_CL_O,  EM_CL_T, EM_HSPL,  EM_VSPL, BSWORD,
+       OSL(_OSH), COPY,      PASTE,   C(KC_C), KC_MPLY,   EM_CL_O,  EM_CL_T, EM_HSPL,  EM_VSPL, KC_NO,
                                       _______, _______,   EM_SW_W,  _______
    ), /*                              LA_NAV                                                          */
    
    [_SYM] = LAYOUT_split_3x5_2(/* Symbols */
        KC_CIRC,   KC_PERC,  KC_LCBR,  KC_RCBR,  KC_TILD,   KC_NO,    LCMD(KC_MINS), LCMD(KC_EQL),  KC_PLUS,   KC_AT,
        KC_LT,     KC_GT,    KC_LPRN,  KC_RPRN,  KC_DLR,    KC_NO,    KC_RCTL,       KC_RGUI,       KC_RALT,   KC_TAB,
-       KC_HASH,   KC_PIPE,  KC_LBRC,  KC_RBRC,  KC_GRV,    KC_NO,    KC_HOME,       KC_END,        KC_CAPP,   KC_ENTER,
+       KC_HASH,   KC_PIPE,  KC_LBRC,  KC_RBRC,  KC_GRV,    KC_NO,    KC_HOME,       KC_END,        KC_CAPP,   KC_NO,
                                       _______,  _______,   _______,  _______
    ), /*                                                             LA_SYM                            */
    
@@ -227,6 +227,9 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 	    return TAPPING_TERM_THUMB;
     case SHFT_R:
 	    return TAPPING_TERM_THUMB;
+	case LA_NAV:
+	case LA_SYM:
+	  return TAPPING_TERM_LAYERS;
     default:
 	    return TAPPING_TERM;
     }
