@@ -4,13 +4,10 @@
 #include "features/sentence_case.h"
 #include "features/adaptive_keys.h"
 
-// delete a word (for applications that support this keybinding)
-#define BSWORD A(KC_BSPC)
-
 /* ====== Keybinding macros ===================*/
 // Layer shifts
 #define LA_SYM LT(_SYM, KC_ENTER)
-#define LA_NAV LT(_NAV, BSWORD)
+#define LA_NAV LT(_NAV, KC_BSPC)
 
 /* Copy, paste */
 #define COPY G(KC_C)
@@ -172,7 +169,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	
    [_NAV] = LAYOUT_split_3x5_2(/* Navigation */
 	   SW_WIN,    C(KC_SPC), KC_MPRV, KC_MNXT, KC_VOLU,   KC_NO,    EM_T_PR, EM_T_NX,  KC_NO,   KC_NO, 
-       EM_BUF,    KC_LALT,   KC_LGUI, KC_LCTL, KC_VOLD,   KC_LEFT,  KC_DOWN, KC_UP,    KC_RGHT, KC_BSPC,
+       EM_BUF,    KC_LALT,   KC_LGUI, KC_LCTL, KC_VOLD,   KC_LEFT,  KC_DOWN, KC_UP,    KC_RGHT, KC_NO,
        OSL(_OSH), COPY,      PASTE,   C(KC_C), KC_MPLY,   EM_CL_O,  EM_CL_T, EM_HSPL,  EM_VSPL, KC_NO,
                                       _______, _______,   EM_SW_W,  _______
    ), /*                              LA_NAV                                                          */
