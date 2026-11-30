@@ -7,7 +7,9 @@
 /* ====== Keybinding macros ===================*/
 // Layer shifts
 #define LA_SYM LT(_SYM, KC_ENTER)
-#define LA_NAV LT(_NAV, KC_BSPC)
+#define LA_NAV LT(_NAV, KC_TAB)
+
+#define BSWORD A(KC_BSPC)
 
 /* Copy, paste */
 #define COPY G(KC_C)
@@ -63,6 +65,7 @@ enum combo_events {
     COMBO_DCOM, // sends .com
     COMBO_TF,   // sends "terraform"
     COMBO_IVE,
+	COMBO_ING,  // sends "ing"
      // quick access to symbols
     COMBO_COLON,
     COMBO_QUEST,
@@ -95,6 +98,7 @@ const uint16_t PROGMEM combo_qu[] = {KC_W, KC_M, COMBO_END};
 // word combos
 // quick access to symbols
 const uint16_t PROGMEM combo_quest[] = {KC_DOT, KC_EQL, COMBO_END};
+const uint16_t PROGMEM combo_ing[] = {HOME_A, HOME_E, HOME_I, COMBO_END};
 // const uint16_t PROGMEM combo_scln[] =  {KC_COMM, HOME_A,   COMBO_END};
 const uint16_t PROGMEM combo_exlm[] =  {KC_EQL, KC_SLSH, COMBO_END};
 const uint16_t PROGMEM combo_colon[] = {KC_DOT, KC_QUOT, COMBO_END};
@@ -128,6 +132,7 @@ combo_t key_combos[] = {
 	[COMBO_ASTR]      = COMBO(combo_astr,  KC_ASTR),
 	[COMBO_AMPR]      = COMBO(combo_ampr,  KC_AMPR),
 	[COMBO_UNDS]      = COMBO(combo_unds,  KC_UNDS),
+	[COMBO_ING]       = COMBO_ACTION(combo_ing),
 };
 
 
@@ -169,14 +174,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	
    [_NAV] = LAYOUT_split_3x5_2(/* Navigation */
 	   SW_WIN,    C(KC_SPC), KC_MPRV, KC_MNXT, KC_VOLU,   KC_NO,    EM_T_PR, EM_T_NX,  KC_NO,   KC_NO, 
-       EM_BUF,    KC_LALT,   KC_LGUI, KC_LCTL, KC_VOLD,   KC_LEFT,  KC_DOWN, KC_UP,    KC_RGHT, KC_NO,
-       OSL(_OSH), COPY,      PASTE,   C(KC_C), KC_MPLY,   EM_CL_O,  EM_CL_T, EM_HSPL,  EM_VSPL, KC_NO,
+       EM_BUF,    KC_LALT,   KC_LGUI, KC_LCTL, KC_VOLD,   KC_LEFT,  KC_DOWN, KC_UP,    KC_RGHT, KC_BSPC,
+       OSL(_OSH), COPY,      PASTE,   C(KC_C), KC_MPLY,   EM_CL_O,  EM_CL_T, EM_HSPL,  EM_VSPL, BSWORD,
                                       _______, _______,   EM_SW_W,  _______
    ), /*                              LA_NAV                                                          */
    
    [_SYM] = LAYOUT_split_3x5_2(/* Symbols */
        KC_CIRC,   KC_PERC,  KC_LCBR,  KC_RCBR,  KC_TILD,   KC_NO,    LCMD(KC_MINS), LCMD(KC_EQL),  KC_PLUS,   KC_AT,
-       KC_LT,     KC_GT,    KC_LPRN,  KC_RPRN,  KC_DLR,    KC_NO,    KC_RCTL,       KC_RGUI,       KC_RALT,   KC_TAB,
+       KC_LT,     KC_GT,    KC_LPRN,  KC_RPRN,  KC_DLR,    KC_NO,    KC_RCTL,       KC_RGUI,       KC_RALT,   KC_NO,
        KC_HASH,   KC_PIPE,  KC_LBRC,  KC_RBRC,  KC_GRV,    KC_NO,    KC_HOME,       KC_END,        KC_CAPP,   KC_NO,
                                       _______,  _______,   _______,  _______
    ), /*                                                             LA_SYM                            */
@@ -239,118 +244,121 @@ void sentence_case_primed(bool primed) {
 
 /* Process combo events */
 void process_combo_event(uint16_t combo_index, bool pressed) {
-    saved_mods   = get_mods() | get_weak_mods() | get_oneshot_mods();
-    bool caps_on = is_caps_word_on();
-    if (caps_on) {
-        register_mods(MOD_MASK_SHIFT);
-    }
-    bool shifted = saved_mods & MOD_MASK_SHIFT;
-    if (semantic_shift) {
-        shifted = true;
-        register_mods(MOD_MASK_SHIFT);
-        sentence_case_clear();
-    }
-    if (pressed) {
-        switch (combo_index) {
-            case COMBO_DCOM:
-                unregister_mods(MOD_MASK_SHIFT);
-                send_string(".com");
-                break;
-            case COMBO_QU:
-                tap_code(KC_Q);
-                if (shifted && !caps_on) {
-                    unregister_mods(MOD_MASK_SHIFT);
-                }
-                tap_code(KC_U);
-                break;
-            case COMBO_TF:
-                tap_code(KC_T);
-                if (shifted && !caps_on) {
-                    unregister_mods(MOD_MASK_SHIFT);
-                }
-                send_string("erraform");
-                break;
-            case COMBO_THE:
-                tap_code(KC_T);
-                if (shifted && !caps_on) {
-                    unregister_mods(MOD_MASK_SHIFT);
-                }
-                send_string("he ");
-                break;
-            case COMBO_AND:
-                tap_code(KC_A);
-                if (shifted && !caps_on) {
-                    unregister_mods(MOD_MASK_SHIFT);
-                }
-                send_string("nd ");
-                break;
-            case COMBO_SCH:
-                tap_code(KC_S);
-                if (shifted && !caps_on) {
-                    unregister_mods(MOD_MASK_SHIFT);
-                }
-                send_string("ch");
-                break;
-            case COMBO_SQU:
-                tap_code(KC_S);
-                tap_code(KC_Q);
-                tap_code(KC_U);
-                break;
-			// Not sure if these h bi-gram combos are necessary with this layout
-            /* case COMBO_TH: */
-            /*     tap_code(KC_T); */
-            /*     if (shifted && !caps_on) { */
-            /*         unregister_mods(MOD_MASK_SHIFT); */
-            /*     } */
-            /*     tap_code(KC_H); */
-            /*     break; */
-            /* case COMBO_CH: */
-            /*     tap_code(KC_C); */
-            /*     if (shifted && !caps_on) { */
-            /*         unregister_mods(MOD_MASK_SHIFT); */
-            /*     } */
-            /*     tap_code(KC_H); */
-            /*     break; */
-            /* case COMBO_SH: */
-            /*     tap_code(KC_S); */
-            /*     if (shifted && !caps_on) { */
-            /*         unregister_mods(MOD_MASK_SHIFT); */
-            /*     } */
-            /*     tap_code(KC_H); */
-            /*     break; */
-            /* case COMBO_WH: */
-            /*     tap_code(KC_W); */
-            /*     if (shifted && !caps_on) { */
-            /*         unregister_mods(MOD_MASK_SHIFT); */
-            /*     } */
-            /*     tap_code(KC_H); */
-            /*     break; */
-            /* case COMBO_PH: */
-            /*     tap_code(KC_P); */
-            /*     if (shifted && !caps_on) { */
-            /*         unregister_mods(MOD_MASK_SHIFT); */
-            /*     } */
-            /*     tap_code(KC_H); */
-            /*     break; */
-            /* case COMBO_GH: */
-            /*     tap_code(KC_G); */
-            /*     if (shifted && !caps_on) { */
-            /*         unregister_mods(MOD_MASK_SHIFT); */
-            /*     } */
-            /*     tap_code(KC_H); */
-            /*     break; */
-            case COMBO_CD:
-                tap_code(KC_C);
-                if (shifted && !caps_on) {
-                    unregister_mods(MOD_MASK_SHIFT);
-                }
-                tap_code(KC_D);
-                break;
-        }
-    }
-    if (caps_on) {
-        unregister_mods(MOD_MASK_SHIFT);
-    }
+  saved_mods   = get_mods() | get_weak_mods() | get_oneshot_mods();
+  bool caps_on = is_caps_word_on();
+  if (caps_on) {
+	register_mods(MOD_MASK_SHIFT);
+  }
+  bool shifted = saved_mods & MOD_MASK_SHIFT;
+  if (semantic_shift) {
+	shifted = true;
+	register_mods(MOD_MASK_SHIFT);
+	sentence_case_clear();
+  }
+  if (pressed) {
+	switch (combo_index) {
+	case COMBO_DCOM:
+	  unregister_mods(MOD_MASK_SHIFT);
+	  send_string(".com");
+	  break;
+	case COMBO_QU:
+	  tap_code(KC_Q);
+	  if (shifted && !caps_on) {
+		unregister_mods(MOD_MASK_SHIFT);
+	  }
+	  tap_code(KC_U);
+	  break;
+	case COMBO_TF:
+	  tap_code(KC_T);
+	  if (shifted && !caps_on) {
+		unregister_mods(MOD_MASK_SHIFT);
+	  }
+	  send_string("erraform");
+	  break;
+	case COMBO_ING:
+	  send_string("ing");
+	  break;
+	case COMBO_THE:
+	  tap_code(KC_T);
+	  if (shifted && !caps_on) {
+		unregister_mods(MOD_MASK_SHIFT);
+	  }
+	  send_string("he ");
+	  break;
+	case COMBO_AND:
+	  tap_code(KC_A);
+	  if (shifted && !caps_on) {
+		unregister_mods(MOD_MASK_SHIFT);
+	  }
+	  send_string("nd ");
+	  break;
+	case COMBO_SCH:
+	  tap_code(KC_S);
+	  if (shifted && !caps_on) {
+		unregister_mods(MOD_MASK_SHIFT);
+	  }
+	  send_string("ch");
+	  break;
+	case COMBO_SQU:
+	  tap_code(KC_S);
+	  tap_code(KC_Q);
+	  tap_code(KC_U);
+	  break;
+	  // Not sure if these h bi-gram combos are necessary with this layout
+	  /* case COMBO_TH: */
+	  /*     tap_code(KC_T); */
+	  /*     if (shifted && !caps_on) { */
+	  /*         unregister_mods(MOD_MASK_SHIFT); */
+	  /*     } */
+	  /*     tap_code(KC_H); */
+	  /*     break; */
+	  /* case COMBO_CH: */
+	  /*     tap_code(KC_C); */
+	  /*     if (shifted && !caps_on) { */
+	  /*         unregister_mods(MOD_MASK_SHIFT); */
+	  /*     } */
+	  /*     tap_code(KC_H); */
+	  /*     break; */
+	  /* case COMBO_SH: */
+	  /*     tap_code(KC_S); */
+	  /*     if (shifted && !caps_on) { */
+	  /*         unregister_mods(MOD_MASK_SHIFT); */
+	  /*     } */
+	  /*     tap_code(KC_H); */
+	  /*     break; */
+	  /* case COMBO_WH: */
+	  /*     tap_code(KC_W); */
+	  /*     if (shifted && !caps_on) { */
+	  /*         unregister_mods(MOD_MASK_SHIFT); */
+	  /*     } */
+	  /*     tap_code(KC_H); */
+	  /*     break; */
+	  /* case COMBO_PH: */
+	  /*     tap_code(KC_P); */
+	  /*     if (shifted && !caps_on) { */
+	  /*         unregister_mods(MOD_MASK_SHIFT); */
+	  /*     } */
+	  /*     tap_code(KC_H); */
+	  /*     break; */
+	  /* case COMBO_GH: */
+	  /*     tap_code(KC_G); */
+	  /*     if (shifted && !caps_on) { */
+	  /*         unregister_mods(MOD_MASK_SHIFT); */
+	  /*     } */
+	  /*     tap_code(KC_H); */
+	  /*     break; */
+	case COMBO_CD:
+	  tap_code(KC_C);
+	  if (shifted && !caps_on) {
+		unregister_mods(MOD_MASK_SHIFT);
+	  }
+	  tap_code(KC_D);
+	  break;
+	}
+  }
+  if (caps_on) {
+	unregister_mods(MOD_MASK_SHIFT);
+  }
 }
 
 // NOTE: the first key (and only the first key) of the adaptive key sequence
